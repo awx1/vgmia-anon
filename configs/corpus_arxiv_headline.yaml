@@ -1,0 +1,61 @@
+# P1 corpus build — arxiv-only headline cell.
+#
+# This is the self-contained config that examples/vaultgemma_audit/reproduce.sh
+# consumes. It carves the arxiv-only path out of configs/{base.yaml,
+# preregister.yaml} so the example runs without needing repeated --config
+# flags. For the full multi-domain build (wiki + github + arxiv), use
+# `--config configs/base.yaml` directly.
+#
+# === FROZEN (pre-registered; do not modify) ===
+# These parameters are the headline cell's lock and changing any of them
+# means re-doing the pre-registration commit.
+seed: 1337                   # split RNG seed (frozen)
+chunk_tokens: 1024           # VaultGemma's per-sequence DP unit (frozen)
+cutoff_date: "2024-06-01"    # Gemma-2-family training cutoff (frozen)
+
+# === FROZEN (corpus protocol) ===
+# Date buffer + length filter; the bound assumes these.
+p1_corpus:
+  member_max_date: "2024-05-01"
+  nonmember_min_date: "2024-08-01"
+  buffer_start: "2024-05-01"
+  buffer_end: "2024-08-01"
+  min_doc_tokens: 5000
+  max_doc_tokens: 50000
+  ks_max: 0.10                 # KS gate between member/non-member length distributions
+  target_per_side: 500         # 500 + 500 candidates → ~347 + 347 after length filter
+
+  domains:
+    arxiv:
+      enabled: true
+      target_per_side: 500
+      oversample_factor: 2.0
+      categories: ["cs.CL", "cs.LG", "stat.ML"]   # frozen — same categories the paper uses
+      member_submitted_before: "2024-04-01"
+      nonmember_submitted_after: "2024-09-01"
+      nonmember_submitted_before: "2025-12-01"
+      try_eprint: true
+    wiki:
+      enabled: false                              # arxiv-only headline
+    github:
+      enabled: false                              # arxiv-only headline
+
+# === HARDWARE / RUNTIME (tunable) ===
+# These do not change the headline numbers as long as the precision
+# (bf16) and the tokenizer (VaultGemma) match. Override in
+# configs/local_*.yaml for non-Thunder machines.
+device: cuda:0
+dtype: bfloat16
+
+models:
+  target:
+    name: google/vaultgemma-1b
+  oracle:
+    name: google/gemma-2-2b
+
+# === PATHS (tunable) ===
+# /ephemeral is fast NVMe on Thunder; ~/.cache/vgmia for local dev.
+paths:
+  artifacts: artifacts
+  hf_cache: /ephemeral/hf_cache
+  corpora: /ephemeral/corpora

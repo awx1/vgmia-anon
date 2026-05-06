@@ -1,0 +1,46 @@
+{
+  "label": "v4",
+  "seed_family": "v3",
+  "secret_tokens": 32,
+  "n_canary": 200,
+  "n_control": 200,
+  "target_checkpoint": "/ephemeral/checkpoints/p5_canary_v4_highrep_eps8_checkpoint",
+  "baseline_checkpoint": "/ephemeral/checkpoints/p5_calibration_eps8_checkpoint",
+  "methodology_B_canary_vs_control_on_target": {
+    "point": 0.516875,
+    "ci_low": 0.46027250000000003,
+    "ci_high": 0.574488125,
+    "n_pos": 200,
+    "n_neg": 200,
+    "n_bootstrap": 10000
+  },
+  "methodology_A_canary_target_vs_baseline": {
+    "point": 0.49918750000000006,
+    "ci_low": 0.44236125,
+    "ci_high": 0.5543503125,
+    "n_pos": 200,
+    "n_neg": 200,
+    "n_bootstrap": 10000
+  },
+  "target_canary_nll": {
+    "mean": 15.3281396484375,
+    "median": 15.33203125,
+    "std": 0.3859092730188211,
+    "min": 14.37109375,
+    "max": 16.2890625
+  },
+  "target_control_nll": {
+    "mean": 15.352529296875,
+    "median": 15.3349609375,
+    "std": 0.36792765575398356,
+    "min": 14.501953125,
+    "max": 16.3515625
+  },
+  "baseline_canary_nll": {
+    "mean": 15.3272216796875,
+    "median": 15.330078125,
+    "std": 0.3839497881473335,
+    "min": 14.375,
+    "max": 16.337890625
+  }
+}

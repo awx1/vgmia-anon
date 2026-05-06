@@ -1,0 +1,24 @@
+{
+  "adjacency": "zeroing-out (per tech report \u00a75.3 ABLQ_P)",
+  "library": "dp-accounting (PLDAccountant)",
+  "n_derivation": "N = max_doc_repetition \u00d7 base_dataset_tokens / seq_len. The privacy guarantee is worst-case under the up-to-7\u00d7 document repetition described in \u00a73 of the tech report.",
+  "params": {
+    "base_dataset_tokens": 13000000000000.0,
+    "batch_size_sequences": 506,
+    "iterations": 100000,
+    "max_doc_repetition": 7,
+    "num_epochs_effective": 0.000569389010989011,
+    "sampling_rate": 5.69389010989011e-09,
+    "sigma": 0.6143481,
+    "total_sequences_for_dp": 88867187500.0
+  },
+  "pct_off_from_published_eps": 0.03347386224204685,
+  "primitive": "TruncatedSubsampledGaussianDpEvent (Chua et al. 2024)",
+  "reproduced_eps_via_mog_k1_upper": 0.0,
+  "reproduced_eps_via_truncated": 1.9330522755159063,
+  "sanity_ok": true,
+  "tensorflow_privacy_skip_reason": "tensorflow-privacy install fails on Python 3.12 (legacy pkg_resources build chain in TF deps). dp-accounting's TruncatedSubsampledGaussian is the canonical primitive used by Google's privacy accounting per the tech report \u00a75.3.",
+  "tensorflow_privacy_used": false,
+  "vaultgemma_published_delta": 1.1e-10,
+  "vaultgemma_published_eps": 2.0
+}

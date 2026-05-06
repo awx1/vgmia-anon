@@ -1,0 +1,44 @@
+# P3 scoring — pre-registered headline cell.
+#
+# Self-contained config carved from configs/{base.yaml, preregister.yaml}
+# so examples/vaultgemma_audit/reproduce.sh runs the headline cell
+# without needing repeated --config flags. For exploring secondary
+# cells (other domains, references, aggregators), use
+# `--prereg configs/preregister.yaml --base-config configs/base.yaml`
+# directly with scripts/p3_score.py — the framework still scores the
+# full grid; this config locks the cell that gets reported as headline.
+#
+# === FROZEN (pre-registered) ===
+# The four-line lock. Changing any one means re-pre-registering.
+domain: arxiv                  # headline domain (frozen)
+signal: min_k_pct_plus_20      # Min-K%++ at k = 20% (Zhang 2024) (frozen)
+reference: llama3              # cross-cutoff Llama-3-8B subtraction (frozen)
+aggregator: lr_test            # KDE LR-test (frozen)
+primary_metric: auc            # frozen
+
+# === FROZEN (split + bootstrap) ===
+calibration_frac: 0.30         # 30/70 calibration/eval split (frozen)
+split_seed: 1337               # frozen
+bootstrap:
+  n_boot: 10000                # frozen
+  resample_level: doc          # doc-level CIs for doc-level AUC (frozen)
+  ci: 0.95                     # frozen
+
+# === FROZEN (low-FPR reporting) ===
+secondary_metrics:
+  - tpr_at_fpr_001             # TPR at FPR = 1% (the Carlini 2022 standard)
+  - tpr_at_fpr_01              # TPR at FPR = 10%
+  - log_auc                    # Carlini-style low-FPR log-AUC
+
+# === TUNABLE (membership tier; default Tier-B) ===
+# Tier-B uses the date-cutoff split as ground truth; Tier-D uses an
+# oracle-confirmed subset. Per docs/audit_protocol.md §4 the framework
+# refuses Tier-D when the oracle's manual spot-check real-rate is
+# < 80% — which is what we observed for arxiv (see paper §6.2/§6.3).
+# Tier-B is the default and what the paper's headline cell uses.
+membership_tier: B
+
+# === HARDWARE / RUNTIME (tunable) ===
+# Scoring is CPU-only — no GPU required for P3.
+device: cpu
+seed: 1337                     # base seed for any aux RNG draw

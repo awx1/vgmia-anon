@@ -1,0 +1,112 @@
+# Base configuration for the VaultGemma document-MIA testbed.
+# All RNG and cache locations derive from this file. Override values by
+# copying to configs/local_*.yaml and editing there (gitignored).
+
+seed: 1337
+
+# Hardware. Bf16 matches VaultGemma's released checkpoint precision; fp16
+# underflows the embedding scale and produces NaN losses.
+device: cuda:0
+dtype: bfloat16
+
+models:
+  target:
+    name: google/vaultgemma-1b
+  oracle:
+    name: google/gemma-2-2b
+
+# VaultGemma's DP guarantee is per 1024-token window — chunk size mirrors that.
+chunk_tokens: 1024
+
+# Gemma 2 training data cutoff. Conservative placeholder; verify in P1
+# before any membership labels depend on it.
+cutoff_date: "2024-06-01"
+
+# Filesystem placeholders. /ephemeral is fast NVMe on Thunder Compute
+# (wiped by instance modify, not by stop/start). For local dev override
+# in configs/local_*.yaml.
+paths:
+  artifacts: artifacts
+  hf_cache: /ephemeral/hf_cache
+  corpora: /ephemeral/corpora
+
+# P1 corpus parameters. Same target across the three domains so per-domain
+# AUCs are computed on equal-sized splits. oversample_factor controls how
+# many docs each loader fetches before length-filter — empirically you
+# need ~4x the target for Wikipedia/arXiv, ~10x for GitHub READMEs because
+# most are short.
+p1_corpus:
+  # Cutoff windows. cutoff_date in the parent block is the canonical boundary;
+  # member_max / nonmember_min implement the May–July 2024 buffer.
+  member_max_date: "2024-05-01"   # members must be created strictly before
+  nonmember_min_date: "2024-08-01" # nonmembers must be created on/after
+  buffer_start: "2024-05-01"
+  buffer_end: "2024-08-01"        # half-open [start, end)
+
+  # Token bounds — need enough sequences for doc-level aggregation; cap to
+  # control phase-2 forward-pass compute.
+  min_doc_tokens: 5000
+  max_doc_tokens: 50000
+
+  # KS gate — abort if member/nonmember length distributions diverge per
+  # domain. The two-sample KS statistic has granularity 1/min(N_m, N_nm),
+  # so for small-N domains a tight gate is unachievable even with perfectly
+  # aligned distributions. Per-domain override below; this is the default.
+  ks_max: 0.10
+
+  target_per_side: 2500
+
+  domains:
+    wiki:
+      enabled: true
+      # FA-on-both-sides yields a hard ceiling of roughly 15–25 nonmember
+      # docs total (per smoke: 16 months × ~25 promotions × ~20% new-article
+      # × ~17% length-pass). Aspirational target = 50; actual will land lower
+      # and that's reported honestly in the manifest.
+      target_per_side: 50
+      oversample_factor: 2.0   # member side; nonmember exhausts the FAC log
+      # KS floor with N ≈ 7/side is 1/7 ≈ 0.143; loosen the gate accordingly.
+      # 0.20 covers N ≥ 5/side; tighter than that needs more wiki yield.
+      ks_max: 0.20
+      # HF dump for member text. Use the dump closest to (but not after)
+      # 2024-04-01. Must exist as a config of wikimedia/wikipedia.
+      hf_dump_config: "20231101.en"
+      # Date of the Wikipedia:Featured_articles page revision used as the
+      # member FA list. Spec: "as of 2023-06-01".
+      fa_list_date: "2023-06-01"
+      # Months to scan in the FAC promotion log (post-cutoff non-members).
+      fac_log_start: "2024-09"
+      fac_log_end:   "2025-12"
+      # Article must have been first revised on/after this date to qualify
+      # as a non-member. Implements "if it existed before cutoff, skip it".
+      min_first_revision: "2024-08-01"
+    arxiv:
+      enabled: true
+      # Modest preset: 500/side × oversample 2 = 1000 papers per side.
+      # arXiv API throttle (3.5s/req) + e-print fetch ≈ 5s/paper sequential,
+      # so ~1.4 hr/side, ~2.8 hr total. Yield rate after length filter is
+      # ~50–70% (papers with successful e-print LaTeX strip).
+      target_per_side: 500
+      oversample_factor: 2.0
+      categories: ["cs.CL", "cs.LG", "stat.ML"]
+      member_submitted_before: "2024-04-01"
+      nonmember_submitted_after: "2024-09-01"
+      nonmember_submitted_before: "2025-12-01"
+      # When e-print LaTeX stripping fails or paper has only abstract, fall
+      # back to title+abstract. Most fall-backs will fail the 5k-token
+      # filter — that's fine; we want full-text papers.
+      try_eprint: true
+    github:
+      enabled: true
+      # Modest preset: 500/side × oversample 4 = 2000 candidates per side.
+      # Each repo costs ~3 API requests (search amortized + commits-until +
+      # contents-at-ref). GitHub token quota = 5000 req/hr ≈ 1.4 req/s ≈
+      # 2 sec/repo, so ~1.1 hr/side and ~2.2 hr total. Most popular repos
+      # have READMEs that pass length filter once we set min_stars=100.
+      target_per_side: 500
+      oversample_factor: 4.0
+      member_first_commit_before: "2024-04-01"
+      member_min_stars: 100
+      member_readme_at: "2024-04-01"
+      nonmember_created_after: "2024-09-01"
+      nonmember_min_age_days: 60   # README must be >= 60d post-creation

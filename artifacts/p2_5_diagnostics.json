@@ -1,0 +1,192 @@
+{
+  "raw_nll_gap": [
+    {
+      "group": "arxiv",
+      "signal": "nll_mean",
+      "n_member": 7188,
+      "n_nonmember": 7202,
+      "mean_member": 10.210213999849064,
+      "mean_nonmember": 10.647043296543302,
+      "gap": -0.4368292966942384,
+      "gap_sem": 0.013610944379723383,
+      "approx_z": -32.09397412166312
+    },
+    {
+      "group": "github",
+      "signal": "nll_mean",
+      "n_member": 1497,
+      "n_nonmember": 1493,
+      "mean_member": 11.019946496488256,
+      "mean_nonmember": 10.92724742525309,
+      "gap": 0.09269907123516674,
+      "gap_sem": 0.03125064632532458,
+      "approx_z": 2.966308929106731
+    },
+    {
+      "group": "wiki",
+      "signal": "nll_mean",
+      "n_member": 50,
+      "n_nonmember": 49,
+      "mean_member": 10.966811981201172,
+      "mean_nonmember": 11.037335707216847,
+      "gap": -0.07052372601567569,
+      "gap_sem": 0.1450529630162541,
+      "approx_z": -0.48619293635368943
+    }
+  ],
+  "ref_diff_gap": [
+    {
+      "group": "arxiv",
+      "signal": "ref_diff",
+      "n_member": 7188,
+      "n_nonmember": 7202,
+      "mean_member": 6.755319861634015,
+      "mean_nonmember": 7.130762152510517,
+      "gap": -0.37544229087650205,
+      "gap_sem": 0.018117657485289936,
+      "approx_z": -20.722452181322595
+    },
+    {
+      "group": "github",
+      "signal": "ref_diff",
+      "n_member": 1497,
+      "n_nonmember": 1493,
+      "mean_member": 8.234663471241115,
+      "mean_nonmember": 7.4142015293310415,
+      "gap": 0.8204619419100734,
+      "gap_sem": 0.04437986568330836,
+      "approx_z": 18.487256085109244
+    },
+    {
+      "group": "wiki",
+      "signal": "ref_diff",
+      "n_member": 50,
+      "n_nonmember": 49,
+      "mean_member": 6.878570690155029,
+      "mean_nonmember": 6.713507876104238,
+      "gap": 0.16506281405079104,
+      "gap_sem": 0.15487641974602262,
+      "approx_z": 1.0657711117126338
+    }
+  ],
+  "wiki_audit": {
+    "member_candidate": {
+      "n_docs_in_corpus": 7,
+      "n_docs_in_signals": 7,
+      "n_chunks_in_signals": 50,
+      "doc_token_p10_p50_p90": [
+        5551.4,
+        6214.0,
+        10714.400000000001
+      ]
+    },
+    "nonmember": {
+      "n_docs_in_corpus": 7,
+      "n_docs_in_signals": 7,
+      "n_chunks_in_signals": 49,
+      "doc_token_p10_p50_p90": [
+        5611.2,
+        6092.0,
+        11098.400000000001
+      ]
+    }
+  },
+  "arxiv_length_stratified": [
+    {
+      "source": "arxiv",
+      "chunk_bin": "2-4",
+      "signal": "nll_mean",
+      "n_member_chunks": 20,
+      "n_nonmember_chunks": 12,
+      "n_member_docs": 5,
+      "n_nonmember_docs": 3,
+      "mean_member": 9.985865020751953,
+      "mean_nonmember": 10.666687965393066,
+      "gap": -0.6808229446411129
+    },
+    {
+      "source": "arxiv",
+      "chunk_bin": "2-4",
+      "signal": "ref_diff",
+      "n_member_chunks": 20,
+      "n_nonmember_chunks": 12,
+      "n_member_docs": 5,
+      "n_nonmember_docs": 3,
+      "mean_member": 6.558620047569275,
+      "mean_nonmember": 7.10263928771019,
+      "gap": -0.5440192401409147
+    },
+    {
+      "source": "arxiv",
+      "chunk_bin": "5-10",
+      "signal": "nll_mean",
+      "n_member_chunks": 1558,
+      "n_nonmember_chunks": 1608,
+      "n_member_docs": 209,
+      "n_nonmember_docs": 213,
+      "mean_member": 10.064652998425995,
+      "mean_nonmember": 10.577417448385438,
+      "gap": -0.5127644499594428
+    },
+    {
+      "source": "arxiv",
+      "chunk_bin": "5-10",
+      "signal": "ref_diff",
+      "n_member_chunks": 1558,
+      "n_nonmember_chunks": 1608,
+      "n_member_docs": 209,
+      "n_nonmember_docs": 213,
+      "mean_member": 6.392346424453525,
+      "mean_nonmember": 6.868445884603173,
+      "gap": -0.47609946014964866
+    },
+    {
+      "source": "arxiv",
+      "chunk_bin": "11-25",
+      "signal": "nll_mean",
+      "n_member_chunks": 3659,
+      "n_nonmember_chunks": 3494,
+      "n_member_docs": 224,
+      "n_nonmember_docs": 216,
+      "mean_member": 10.202029505920201,
+      "mean_nonmember": 10.598736767777048,
+      "gap": -0.39670726185684657
+    },
+    {
+      "source": "arxiv",
+      "chunk_bin": "11-25",
+      "signal": "ref_diff",
+      "n_member_chunks": 3659,
+      "n_nonmember_chunks": 3494,
+      "n_member_docs": 224,
+      "n_nonmember_docs": 216,
+      "mean_member": 6.799340592655011,
+      "mean_nonmember": 7.078577946021044,
+      "gap": -0.2792373533660326
+    },
+    {
+      "source": "arxiv",
+      "chunk_bin": "26-50",
+      "signal": "nll_mean",
+      "n_member_chunks": 1951,
+      "n_nonmember_chunks": 2088,
+      "n_member_docs": 58,
+      "n_nonmember_docs": 64,
+      "mean_member": 10.344103329979658,
+      "mean_nonmember": 10.781385077827279,
+      "gap": -0.43728174784762075
+    },
+    {
+      "source": "arxiv",
+      "chunk_bin": "26-50",
+      "signal": "ref_diff",
+      "n_member_chunks": 1951,
+      "n_nonmember_chunks": 2088,
+      "n_member_docs": 58,
+      "n_nonmember_docs": 64,
+      "mean_member": 6.964635472399097,
+      "mean_nonmember": 7.420261027341373,
+      "gap": -0.45562555494227563
+    }
+  ]
+}

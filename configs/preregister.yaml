@@ -1,0 +1,25 @@
+# Pre-registered headline metric for the VaultGemma document-MIA testbed.
+# DO NOT modify after eval data has been seen — that violates the
+# pre-registration discipline (see CLAUDE.md / memory).
+#
+# Headline = AUC of the LR-test aggregator over per-chunk
+# (vg_min_k_pct_plus_20 - llama3_min_k_pct_plus_20) on arxiv documents,
+# computed on the eval split with doc-level bootstrap CIs.
+
+domain: arxiv
+signal: min_k_pct_plus_20
+reference: llama3
+aggregator: lr_test
+primary_metric: auc
+secondary_metrics:
+  - tpr_at_fpr_001    # TPR at FPR = 1%
+  - tpr_at_fpr_01     # TPR at FPR = 10%
+  - log_auc           # Carlini-style low-FPR log-AUC
+
+# Eval/calibration split parameters (consumed by scripts/p3_score.py).
+calibration_frac: 0.30
+split_seed: 1337
+bootstrap:
+  n_boot: 10000
+  resample_level: doc      # doc-level resampling for doc-level metrics
+  ci: 0.95

@@ -1,0 +1,37 @@
+{
+  "prereg": {
+    "domain": "arxiv",
+    "signal": "min_k_pct_plus_20",
+    "reference": "llama3",
+    "aggregator": "lr_test",
+    "primary_metric": "auc",
+    "secondary_metrics": [
+      "tpr_at_fpr_001",
+      "tpr_at_fpr_01",
+      "log_auc"
+    ],
+    "calibration_frac": 0.3,
+    "split_seed": 1337,
+    "bootstrap": {
+      "n_boot": 10000,
+      "resample_level": "doc",
+      "ci": 0.95
+    }
+  },
+  "headline": {
+    "domain": "arxiv",
+    "signal": "min_k_pct_plus_20",
+    "reference": "vg_minus_llama3",
+    "aggregator": "lr_test",
+    "auc": 0.5763937911617902,
+    "ci_lo": 0.5339864950752811,
+    "ci_hi": 0.6190888382324019,
+    "tpr_at_fpr_001": 0.005763688760806916,
+    "tpr_at_fpr_01": 0.14121037463976946,
+    "log_auc": 0.17615449840977404,
+    "n_member_docs": 347,
+    "n_nonmember_docs": 347,
+    "exploratory": false,
+    "headline": true
+  }
+}

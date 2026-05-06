@@ -1,0 +1,172 @@
+{
+  "arxiv/nll_mean/vg_only/lr_test": {
+    "n_calib_member_chunks": 2138,
+    "n_calib_nonmember_chunks": 2052,
+    "bw_member": 0.21577367569782216,
+    "bw_nonmember": 0.21755272560471794,
+    "density_integrals": {
+      "member_integral": 1.0,
+      "nonmember_integral": 0.9999999999999998
+    }
+  },
+  "arxiv/nll_mean/vg_minus_g2/lr_test": {
+    "n_calib_member_chunks": 2138,
+    "n_calib_nonmember_chunks": 2052,
+    "bw_member": 0.21577367569782216,
+    "bw_nonmember": 0.21755272560471794,
+    "density_integrals": {
+      "member_integral": 0.9999999999999998,
+      "nonmember_integral": 0.9999999999999999
+    }
+  },
+  "arxiv/nll_mean/vg_minus_llama3/lr_test": {
+    "n_calib_member_chunks": 2138,
+    "n_calib_nonmember_chunks": 2052,
+    "bw_member": 0.21577367569782216,
+    "bw_nonmember": 0.21755272560471794,
+    "density_integrals": {
+      "member_integral": 0.9999999999999993,
+      "nonmember_integral": 0.9999999999999998
+    }
+  },
+  "arxiv/min_k_pct_20/vg_only/lr_test": {
+    "n_calib_member_chunks": 2138,
+    "n_calib_nonmember_chunks": 2052,
+    "bw_member": 0.21577367569782216,
+    "bw_nonmember": 0.21755272560471794,
+    "density_integrals": {
+      "member_integral": 0.9999999999999996,
+      "nonmember_integral": 0.9999999999999994
+    }
+  },
+  "arxiv/min_k_pct_plus_20/vg_only/lr_test": {
+    "n_calib_member_chunks": 2138,
+    "n_calib_nonmember_chunks": 2052,
+    "bw_member": 0.21577367569782216,
+    "bw_nonmember": 0.21755272560471794,
+    "density_integrals": {
+      "member_integral": 0.9999999999999999,
+      "nonmember_integral": 1.0000000000000002
+    }
+  },
+  "arxiv/min_k_pct_plus_20/vg_minus_llama3/lr_test": {
+    "n_calib_member_chunks": 2138,
+    "n_calib_nonmember_chunks": 2052,
+    "bw_member": 0.21577367569782216,
+    "bw_nonmember": 0.21755272560471794,
+    "density_integrals": {
+      "member_integral": 0.9999999999999997,
+      "nonmember_integral": 0.9999999999999996
+    }
+  },
+  "arxiv/zlib_ratio/vg_only/lr_test": {
+    "n_calib_member_chunks": 2138,
+    "n_calib_nonmember_chunks": 2052,
+    "bw_member": 0.21577367569782216,
+    "bw_nonmember": 0.21755272560471794,
+    "density_integrals": {
+      "member_integral": 0.9999999999999998,
+      "nonmember_integral": 1.000000000000005
+    }
+  },
+  "github/nll_mean/vg_only/lr_test": {
+    "n_calib_member_chunks": 434,
+    "n_calib_nonmember_chunks": 449,
+    "bw_member": 0.29682607825148105,
+    "bw_nonmember": 0.2948157843442871,
+    "density_integrals": {
+      "member_integral": 1.0,
+      "nonmember_integral": 0.9999999999999999
+    }
+  },
+  "github/nll_mean/vg_minus_g2/lr_test": {
+    "n_calib_member_chunks": 434,
+    "n_calib_nonmember_chunks": 449,
+    "bw_member": 0.29682607825148105,
+    "bw_nonmember": 0.2948157843442871,
+    "density_integrals": {
+      "member_integral": 0.9999999999999998,
+      "nonmember_integral": 1.0
+    }
+  },
+  "github/min_k_pct_20/vg_only/lr_test": {
+    "n_calib_member_chunks": 434,
+    "n_calib_nonmember_chunks": 449,
+    "bw_member": 0.29682607825148105,
+    "bw_nonmember": 0.2948157843442871,
+    "density_integrals": {
+      "member_integral": 1.0000000000000002,
+      "nonmember_integral": 0.9999999999999999
+    }
+  },
+  "github/min_k_pct_plus_20/vg_only/lr_test": {
+    "n_calib_member_chunks": 434,
+    "n_calib_nonmember_chunks": 449,
+    "bw_member": 0.29682607825148105,
+    "bw_nonmember": 0.2948157843442871,
+    "density_integrals": {
+      "member_integral": 0.9999999999999999,
+      "nonmember_integral": 1.0
+    }
+  },
+  "github/zlib_ratio/vg_only/lr_test": {
+    "n_calib_member_chunks": 434,
+    "n_calib_nonmember_chunks": 449,
+    "bw_member": 0.29682607825148105,
+    "bw_nonmember": 0.2948157843442871,
+    "density_integrals": {
+      "member_integral": 1.0000000000000002,
+      "nonmember_integral": 0.9999999999999188
+    }
+  },
+  "wiki/nll_mean/vg_only/lr_test": {
+    "n_calib_member_chunks": 13,
+    "n_calib_nonmember_chunks": 10,
+    "bw_member": 0.5987028555414978,
+    "bw_nonmember": 0.6309573444801932,
+    "density_integrals": {
+      "member_integral": 1.0000000000000002,
+      "nonmember_integral": 1.0
+    }
+  },
+  "wiki/nll_mean/vg_minus_g2/lr_test": {
+    "n_calib_member_chunks": 13,
+    "n_calib_nonmember_chunks": 10,
+    "bw_member": 0.5987028555414978,
+    "bw_nonmember": 0.6309573444801932,
+    "density_integrals": {
+      "member_integral": 0.9999999999999999,
+      "nonmember_integral": 1.0000000000000002
+    }
+  },
+  "wiki/min_k_pct_20/vg_only/lr_test": {
+    "n_calib_member_chunks": 13,
+    "n_calib_nonmember_chunks": 10,
+    "bw_member": 0.5987028555414978,
+    "bw_nonmember": 0.6309573444801932,
+    "density_integrals": {
+      "member_integral": 1.0000000000000002,
+      "nonmember_integral": 1.0
+    }
+  },
+  "wiki/min_k_pct_plus_20/vg_only/lr_test": {
+    "n_calib_member_chunks": 13,
+    "n_calib_nonmember_chunks": 10,
+    "bw_member": 0.5987028555414978,
+    "bw_nonmember": 0.6309573444801932,
+    "density_integrals": {
+      "member_integral": 1.0000000000000002,
+      "nonmember_integral": 1.0
+    }
+  },
+  "wiki/zlib_ratio/vg_only/lr_test": {
+    "n_calib_member_chunks": 13,
+    "n_calib_nonmember_chunks": 10,
+    "bw_member": 0.5987028555414978,
+    "bw_nonmember": 0.6309573444801932,
+    "density_integrals": {
+      "member_integral": 1.0,
+      "nonmember_integral": 1.0
+    }
+  }
+}

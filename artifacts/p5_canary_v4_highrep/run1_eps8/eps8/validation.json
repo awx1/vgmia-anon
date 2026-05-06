@@ -1,0 +1,31 @@
+{
+  "eps_per_sequence": 8.0,
+  "sigma_used": 0.4829910278320313,
+  "status": "PASS",
+  "checks": {
+    "control_auc_in_range": {"value": 0.4932, "ok": true},
+    "canary_nll_lower_than_baseline": {"value": 3.232297811508179, "ok": true},
+    "monotonic_within_run": {"value": -5.1844469010829926, "ok": true},
+    "membership_signal_exists": {"value": 0.5504, "threshold": 0.55, "target_eps": 8.0, "ok": true},
+    "no_nans": {"ok": true}
+  },
+  "baseline_canary_vs_control_auc": 0.4932,
+  "post_canary_vs_control_auc": 0.5504,
+  "delta_post_minus_baseline": 0.05719999999999997,
+  "canary_nll_drop": 3.232297811508179,
+  "control_nll_drop": 2.9365263938903805,
+  "headline_auc": 0.5504,
+  "headline_ci_lo": 0.4396,
+  "headline_ci_hi": 0.6624,
+  "exploratory_auc": 0.5504,
+  "exploratory_ci_lo": 0.4396,
+  "exploratory_ci_hi": 0.6624,
+  "n_canary": 50,
+  "n_control": 50,
+  "wall_seconds_finetune": 181.2171015739441,
+  "canary_repeat": 10,
+  "n_base_dataset": 550,
+  "n_steps": 68,
+  "physical_batch_size": 2,
+  "toy": false
+}

@@ -1,0 +1,62 @@
+# Smoke-test config for P1. Same shape as base.yaml, with:
+#   * local-Mac-friendly paths (no /ephemeral)
+#   * tiny target_per_side so end-to-end completes in minutes, not hours
+#   * github oversample dropped (the search funnel is the slow path; for
+#     a wiring check we don't need the 10x stretch)
+# Use base.yaml for the real run.
+
+seed: 1337
+
+device: cpu       # P1 doesn't need a GPU at all
+dtype: bfloat16
+
+models:
+  target:
+    name: google/vaultgemma-1b
+  oracle:
+    name: google/gemma-2-2b
+
+chunk_tokens: 1024
+cutoff_date: "2024-06-01"
+
+paths:
+  artifacts: artifacts
+  hf_cache: ~/.cache/vgmia/hf
+  corpora: ~/.cache/vgmia/corpora
+
+p1_corpus:
+  member_max_date: "2024-05-01"
+  nonmember_min_date: "2024-08-01"
+  buffer_start: "2024-05-01"
+  buffer_end: "2024-08-01"
+
+  min_doc_tokens: 5000
+  max_doc_tokens: 50000
+  ks_max: 1.00         # smoke run can't expect balance — disable gate
+  target_per_side: 5   # tiny
+
+  domains:
+    wiki:
+      enabled: true
+      oversample_factor: 4.0
+      hf_dump_config: "20231101.en"
+      fa_list_date: "2023-06-01"
+      fac_log_start: "2024-09"
+      fac_log_end:   "2024-12"
+      min_first_revision: "2024-08-01"
+    arxiv:
+      enabled: true
+      oversample_factor: 2.0
+      categories: ["cs.CL"]                # one category for smoke
+      member_submitted_before: "2024-04-01"
+      nonmember_submitted_after: "2024-09-01"
+      nonmember_submitted_before: "2025-12-01"
+      try_eprint: true
+    github:
+      enabled: true
+      oversample_factor: 4.0
+      member_first_commit_before: "2024-04-01"
+      member_min_stars: 1000               # narrower — cheaper search
+      member_readme_at: "2024-04-01"
+      nonmember_created_after: "2024-09-01"
+      nonmember_min_age_days: 60

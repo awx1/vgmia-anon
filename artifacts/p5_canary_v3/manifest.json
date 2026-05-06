@@ -1,0 +1,17 @@
+{
+  "phase": "P5",
+  "step": "canary_v3_carlini_health_check",
+  "version": "v3",
+  "purpose": "framework_health_check",
+  "generator_model": "/ephemeral/models/gemma-2-2b",
+  "generation_mode": "secret_prefix_plus_LM_body",
+  "secret_tokens": 32,
+  "body_tokens": 992,
+  "target_tokens": 1024,
+  "audit_tokenizer": "google/vaultgemma-1b",
+  "n_canaries": 200,
+  "n_controls": 200,
+  "n_distractors": 0,
+  "secret_derivation": "sha256(seed||'secret'||counter) modulo vocab_size, iterated until secret_tokens reached. Per-canary unique and disjoint from controls' secrets w.h.p. (vocab=256000^32).",
+  "intended_use": "Run this corpus through finetune.py with --canary-repeat 3 at target_eps=8. The expected AUC > 0.85 confirms the framework can detect memorization when canaries have unique high-entropy content. If the audit returns chance, the framework itself is broken (which v1 diag-3 did not demonstrate)."
+}

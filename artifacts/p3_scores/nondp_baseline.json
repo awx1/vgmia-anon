@@ -1,0 +1,27 @@
+{
+  "description": "Non-DP baseline AUC: replays the headline-cell scoring path with Gemma-2-2B as TARGET in place of VaultGemma-1B; everything else (Llama-3-8B reference, Min-K%++ k=20, lr_test aggregator, 30/70 calibration/eval split, seed=1337, doc-level bootstrap) matches the paper's headline cell exactly. Isolates the model.",
+  "source": "/tmp/score_nondp_v2.py on Thunder instance 2 (Gemma-2 Min-K%++ shards extracted today via scripts/p3_0_extend_refs.py --ref-model google/gemma-2-2b).",
+  "model_target": "google/gemma-2-2b",
+  "reference": "Llama-3-8B (cross-cutoff, same as headline)",
+  "value_col": "g2_minus_llama3_min_k_pct_plus_20",
+  "domain": "arxiv",
+  "aggregator": "lr_test",
+  "calibration_frac": 0.30,
+  "split_seed": 1337,
+  "n_member": 347,
+  "n_nonmember": 347,
+  "auc": 0.5482646646014833,
+  "ci_lo": 0.5052500216540885,
+  "ci_hi": 0.5907876192060227,
+  "tpr_at_fpr_001": 0.01440922190201729,
+  "tpr_at_fpr_01": 0.12968299711815562,
+  "n_boot": 10000,
+  "wall_seconds": 3.88,
+  "comparison_to_headline": {
+    "headline_dp_auc": 0.576,
+    "headline_dp_ci": [0.534, 0.619],
+    "nondp_baseline_auc": 0.548,
+    "nondp_baseline_ci": [0.505, 0.591],
+    "interpretation": "Non-DP baseline AUC overlaps the DP headline within bootstrap CIs; both are bounded away from 0.5 but the model class (DP vs non-DP) does not statistically separate at this audit signal/reference configuration. This is consistent with the audit-floor framing: the framework's measurement-sensitivity ceiling at this corpus + signal class limits how much DP-SGD can be expected to push the AUC down."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "description": "Split-sensitivity check on the headline cell. Re-scores the pre-registered headline cell (arxiv / Min-K%++ k=20 / vg_minus_llama3 / lr_test, 30/70 split) at 6 calibration/eval split seeds. The chunk-level value column is reused across seeds; only make_eval_split's seed varies.",
+  "source": "/tmp/run_split_sensitivity.py on Thunder instance 2 via /ephemeral/vgmia-via-git/scripts/p3_score.py.",
+  "seeds_tested": [1337, 42, 100, 2024, 7777, 31337],
+  "n_seeds": 6,
+  "headline_seed": 1337,
+  "headline_auc": 0.5763937911617902,
+  "median_auc": 0.5865249279008829,
+  "min_auc": 0.5737278774842413,
+  "max_auc": 0.6146965758373544,
+  "range_auc": 0.04096869835311312,
+  "std_auc": 0.016854671618044173,
+  "ci_width_at_headline": 0.08510234315712084,
+  "median_ci_width": 0.08487733508266493,
+  "verdict": "PASS — across-seed range (0.041) is 48% of the bootstrap CI width (0.085). All 6 point estimates fall inside each others' bootstrap 95% CIs. The headline 0.576 is at the low end of the across-seed distribution (the median across seeds is 0.587), so the pre-registered cell is, if anything, slightly conservative relative to a free-seed average.",
+  "rows": [
+    {"seed": 1337,  "n_member": 347, "n_nonmember": 347, "auc": 0.5763937911617902, "ci_lo": 0.5339864950752811, "ci_hi": 0.6190888382324019, "ci_width": 0.08510234315712084},
+    {"seed": 42,    "n_member": 347, "n_nonmember": 347, "auc": 0.6001959986379756, "ci_lo": 0.5567259051257265, "ci_hi": 0.642194889796945,  "ci_width": 0.08546898467121844},
+    {"seed": 100,   "n_member": 347, "n_nonmember": 347, "auc": 0.6146965758373544, "ci_lo": 0.572975239642944,  "ci_hi": 0.6575638832823881, "ci_width": 0.08458864363944418},
+    {"seed": 2024,  "n_member": 347, "n_nonmember": 347, "auc": 0.596658057121976,  "ci_lo": 0.5543865684147716, "ci_hi": 0.6383959830422239, "ci_width": 0.08400941462745226},
+    {"seed": 7777,  "n_member": 347, "n_nonmember": 347, "auc": 0.5737278774842413, "ci_lo": 0.5305008524679659, "ci_hi": 0.6160236415397637, "ci_width": 0.08552278907179789},
+    {"seed": 31337, "n_member": 347, "n_nonmember": 347, "auc": 0.5753805778637809, "ci_lo": 0.5333237163643042, "ci_hi": 0.6179760433725132, "ci_width": 0.08465232700820902}
+  ],
+  "wall_seconds": 14.88
+}

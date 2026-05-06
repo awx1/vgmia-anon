@@ -1,0 +1,85 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vgmia"
+version = "0.1.1"
+description = "Document-level membership inference audit framework for DP-pretrained LLMs."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Anonymous Author(s)" },
+]
+keywords = ["membership-inference", "differential-privacy", "language-models", "auditing", "vaultgemma"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Security",
+]
+requires-python = ">=3.10"
+dependencies = [
+    # Pinned compatibly with VaultGemma (Gemma2-style architecture, requires
+    # transformers >= 4.45 for Gemma2 + the VaultGemma config classes).
+    "torch>=2.4",
+    "transformers>=4.45,<5.0",
+    "accelerate>=0.34",
+    "datasets>=3.0",
+    "huggingface_hub>=0.25",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pyarrow>=15.0",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+    "sentencepiece>=0.2",
+    "protobuf>=4.25",
+    "requests>=2.31",
+    "mwparserfromhell>=0.6",
+    "pylatexenc>=2.10",
+    "python-dotenv>=1.0",
+    # D1 (theory bound) — dp_accounting is the standalone Google library;
+    # tensorflow-privacy is optional and only used as a cross-check.
+    "dp-accounting>=0.4",
+    "matplotlib>=3.8",
+    "typer>=0.12",
+]
+
+[project.scripts]
+vgmia = "vgmia.cli:main"
+
+[project.urls]
+Homepage = "https://anonymous.4open.science/r/vgmia-anon"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+# `pip install -e .[tfp]` to also install tensorflow-privacy for the
+# D1 compute_dp_sgd_user_privacy cross-check. Pulls TF as a heavy dep.
+tfp = ["tensorflow-privacy>=0.9"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+markers = [
+    "slow: tests that load full models or require GPU (skipped by default)",
+]
+addopts = "-m 'not slow'"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]

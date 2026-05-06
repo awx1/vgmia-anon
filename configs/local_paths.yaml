@@ -1,0 +1,11 @@
+# Local-Mac path overrides. Layer on top of configs/base.yaml when running
+# the testbed off-Thunder:
+#
+#   python scripts/p1_build_corpus.py \
+#     --config configs/base.yaml --config configs/local_paths.yaml \
+#     --out-dir artifacts/
+
+paths:
+  artifacts: artifacts
+  hf_cache: ~/.cache/vgmia/hf
+  corpora: ~/.cache/vgmia/corpora

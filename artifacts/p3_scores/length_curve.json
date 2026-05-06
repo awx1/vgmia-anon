@@ -1,0 +1,9 @@
+[
+  {"bin":"[1]","lo":1,"hi":1.0,"n_docs":0,"n_member_docs":0,"n_nonmember_docs":0,"auc":null,"ci_lo":null,"ci_hi":null},
+  {"bin":"[2-4]","lo":2,"hi":4.0,"n_docs":8,"n_member_docs":5,"n_nonmember_docs":3,"auc":0.4666666667,"ci_lo":0.0,"ci_hi":1.0},
+  {"bin":"[5-10]","lo":5,"hi":10.0,"n_docs":285,"n_member_docs":144,"n_nonmember_docs":141,"auc":0.5642237983,"ci_lo":0.501686619,"ci_hi":0.6330943968},
+  {"bin":"[11-25]","lo":11,"hi":25.0,"n_docs":313,"n_member_docs":156,"n_nonmember_docs":157,"auc":0.6230197616,"ci_lo":0.5617711189,"ci_hi":0.6845236253},
+  {"bin":"[26-50]","lo":26,"hi":50.0,"n_docs":88,"n_member_docs":42,"n_nonmember_docs":46,"auc":0.516563147,"ci_lo":0.392246548,"ci_hi":0.6399739583},
+  {"bin":"[51-100]","lo":51,"hi":100.0,"n_docs":0,"n_member_docs":0,"n_nonmember_docs":0,"auc":null,"ci_lo":null,"ci_hi":null},
+  {"bin":"[100+]","lo":101,"hi":null,"n_docs":0,"n_member_docs":0,"n_nonmember_docs":0,"auc":null,"ci_lo":null,"ci_hi":null}
+]

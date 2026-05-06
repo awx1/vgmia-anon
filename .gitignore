@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+*.egg
+build/
+dist/
+.pytest_cache/
+.coverage
+.mypy_cache/
+.ruff_cache/
+
+# Virtualenvs
+.venv/
+venv/
+env/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# LaTeX intermediate files (in case anyone re-renders local figures)
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# Heavy regenerable artifacts (kept lean for the anonymous repo)
+artifacts/p1_corpus/
+artifacts/p2_signals/
+artifacts/p5_canary/
+artifacts/p1_run.log
+artifacts/p1_run.pid
+*.pid
+
+# Memory / harness state
+.claude/

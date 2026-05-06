@@ -1,0 +1,34 @@
+{
+  "checkpoint": "/ephemeral/vgmia/artifacts/p5_canary_v4_highrep/run1_eps8/eps8/checkpoint",
+  "seq_len": 1024,
+  "n_canary": 50,
+  "n_control": 50,
+  "canary_repeat_at_finetune": 10,
+  "signals": {
+    "nll_mean": {
+      "auc": 0.5852,
+      "ci_lo": 0.47370164804835874,
+      "ci_hi": 0.6952476027450945,
+      "canary_mean": 5.765467574596405,
+      "control_mean": 6.582296683788299,
+      "canary_minus_control": -0.816829109191894
+    },
+    "min_k_pct_20": {
+      "auc": 0.5988,
+      "ci_lo": 0.48832203171123517,
+      "ci_hi": 0.7098999125874126,
+      "canary_mean": 13.445926761627197,
+      "control_mean": 14.17995470046997,
+      "canary_minus_control": -0.7340279388427735
+    },
+    "min_k_pct_plus_20": {
+      "auc": 0.39759999999999995,
+      "ci_lo": 0.2877399188311689,
+      "ci_hi": 0.5078313753257137,
+      "canary_mean": 1.7166924303770066,
+      "control_mean": 1.4975226359069347,
+      "canary_minus_control": 0.2191697944700719,
+      "note": "below chance — consistent with §6.4 Min-K%++ vocab-norm inversion finding (same direction as v3 rescore)"
+    }
+  }
+}

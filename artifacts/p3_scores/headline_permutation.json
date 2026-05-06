@@ -1,0 +1,21 @@
+{
+  "description": "Label-permutation test of the null hypothesis 'no membership signal' against the headline AUC. Eval-side per-doc lr_test scores from the pre-registered headline cell (arxiv / Min-K%++ k=20 / vg_minus_llama3 / lr_test) are paired with member labels; we shuffle labels and recompute AUC n_perm=10000 times under the null.",
+  "source": "scripts/p3_score.py via /tmp/run_perm.py on Thunder instance 2; per-doc scores at artifacts/p3_scores/headline_per_doc_scores.parquet (instance + paper rendering).",
+  "rng_seed": 20260501,
+  "n_member": 347,
+  "n_nonmember": 347,
+  "point_auc": 0.5763937911617902,
+  "n_perm": 10000,
+  "null_mean": 0.500447057113671,
+  "null_std": 0.021839317718518058,
+  "null_p05": 0.46419204544510795,
+  "null_p50": 0.5002865234326338,
+  "null_p95": 0.5361310201064704,
+  "null_max": 0.5852303399247565,
+  "n_null_ge_point": 3,
+  "p_one_sided": 0.0003,
+  "p_two_sided": 0.0006,
+  "observed_percentile": 99.97,
+  "interpretation": "The headline AUC sits 3.49 null-SDs above the null mean and at the 99.97th percentile of the null distribution. The 95th percentile of the null (0.536) coincides with the lower edge of the bootstrap 95% CI, a consistency check between the two inferential frames.",
+  "wall_seconds": 4.14
+}
